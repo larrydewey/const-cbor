@@ -8,7 +8,6 @@ license = "MIT OR Apache-2.0"
 categories = ["no-std", "encoding", "embedded"]
 keywords = ["cbor", "serde", "rfc8949", "no-std", "embedded"]
 repository = "https://github.com/larrydewey/const-cbor"
-homepage = "https://github.com/larrydewey/const-cbor"
 documentation = "https://docs.rs/const-cbor-serde"
 readme = "README.md"
 

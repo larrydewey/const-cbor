@@ -290,7 +290,7 @@ fn error_api_surface() {
         Error::INDEFINITE_UNSUPPORTED,
     ];
     for e in all {
-        assert!(!e.name().is_empty());
+        assert_ne!(e.name(), "");
         let (name, code) = e.describe();
         assert_eq!(name, e.name());
         assert_eq!(code as usize, e as usize);

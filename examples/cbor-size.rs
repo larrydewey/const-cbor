@@ -31,13 +31,13 @@ fn ph(_info: &core::panic::PanicInfo<'_>) -> ! {
 
 /// Fallible calls resolve errors by early exit rather than panicking:
 /// the probe must measure the *library*, not the panic machinery.
-#[cfg(not(target_os = "none"))]
+#[cfg(all(feature = "raw", not(target_os = "none")))]
 macro_rules! bail {
     () => {
         return core::hint::black_box(Default::default())
     };
 }
-#[cfg(target_os = "none")]
+#[cfg(all(feature = "raw", target_os = "none"))]
 macro_rules! bail {
     () => {
         loop {
@@ -77,6 +77,7 @@ fn main() {
 // linker looks for. `no_mangle` is an FFI attribute, not memory-unsafe code.
 #[allow(unsafe_code)]
 #[unsafe(no_mangle)]
+/// The reset entry point: runs the probe forever.
 pub extern "C" fn _start() -> ! {
     loop {
         black_box(run_once());

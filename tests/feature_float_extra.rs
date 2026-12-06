@@ -83,6 +83,7 @@ fn float_narrowing_boundary_values() {
     }
 }
 
+#[cfg(feature = "diagnostic")]
 #[test]
 fn diagnostic_renders_f64_and_specials() {
     use const_cbor::diagnostic::render;
