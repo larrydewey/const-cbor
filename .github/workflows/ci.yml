@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
 
 env:
@@ -59,9 +59,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      # cargo-fuzz builds with sanitizer flags only nightly accepts.
+      - run: rustup toolchain install nightly --profile minimal
       - run: cargo install cargo-fuzz --locked
-      - run: cargo fuzz build
-      - run: cargo fuzz run decode -- -runs=100000
+      - run: cargo +nightly fuzz build
+      - run: cargo +nightly fuzz run decode -- -runs=100000
 
   no_std:
     runs-on: ubuntu-latest
